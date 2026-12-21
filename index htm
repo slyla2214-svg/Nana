@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NANA AI</title>
+<style>
+body {
+  margin: 0;
+  background: #101522;
+  color: white;
+  font-family: sans-serif;
+  text-align: center;
+}
+header {
+  padding: 30px;
+  background: #1c2638;
+}
+h1 { color: #d7a6ff; }
+.container {
+  padding: 25px;
+}
+#chat {
+  height: 55vh;
+  overflow-y: auto;
+  background: #202b40;
+  border-radius: 15px;
+  padding: 15px;
+  text-align: right;
+}
+input {
+  width: 65%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 15px;
+}
+button {
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #a76bdb;
+  color: white;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🌙 NANA AI</h1>
+<p>دستیار هوشمند شخصی تو</p>
+</header>
+
+<div class="container">
+<div id="chat">
+<p>سلام! من نانا هستم ❤️</p>
+<p>آماده‌ام با هم شروع کنیم.</p>
+</div>
+
+<input id="message" placeholder="با نانا صحبت کن...">
+<button onclick="send()">ارسال</button>
+<button onclick="voice()">🎤</button>
+</div>
+
+<script>
+function send() {
+ let input = document.getElementById("message");
+ let chat = document.getElementById("chat");
+ let text = input.value.trim();
+
+ if (!text) return;
+
+ chat.innerHTML += "<p><b>تو:</b> " + text.replace(/</g,"&lt;") + "</p>";
+ chat.innerHTML += "<p><b>نانا:</b> پیام تو دریافت شد. هنوز در حال ساخت مغز هوشمندم هستیم! ❤️</p>";
+
+ input.value = "";
+ chat.scrollTop = chat.scrollHeight;
+}
+
+function voice() {
+ if (!('webkitSpeechRecognition' in window)) {
+   alert("مرورگر از تشخیص صدا پشتیبانی نمی‌کند.");
+   return;
+ }
+ let recognition = new webkitSpeechRecognition();
+ recognition.lang = "fa-IR";
+ recognition.onresult = function(event) {
+   document.getElementById("message").value =
+   event.results[0][0].transcript;
+ };
+ recognition.start();
+}
+</script>
+
+</body>
+</html>
